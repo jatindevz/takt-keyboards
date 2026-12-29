@@ -17,3 +17,6 @@
 *.key
 *.tar.gz
 *.zip
+
+# Local project link and Vercel build files
+/.vercel/
