@@ -15,7 +15,6 @@ export function preview(mount, color, stem, signal) {
   scene.add(board.root)
   const split = document.querySelector('#split'),
     reset = document.querySelector('#reset-angle')
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const pref = motionPreference.read()
   const pitch = spring(28, -0.68),
     spin = spring(28),
@@ -81,7 +80,7 @@ export function preview(mount, color, stem, signal) {
   function draw(now) {
     if (!pose || signal.aborted || !w || !h) return
     const dt = Math.min((now - last) * 0.001, 0.045),
-      instant = !smoothEnabled(pref, reduce.matches)
+      instant = !smoothEnabled(pref)
     last = now
     const p = {
       ...pose,

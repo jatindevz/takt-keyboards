@@ -7,7 +7,6 @@ import { finishes, keys, product } from './product.js'
 const $ = (s) => document.querySelector(s)
 const PI = Math.PI
 const num = (x) => Math.round(x * 10) / 10
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const palette = (hex) =>
   hex
     .slice(1)
@@ -42,7 +41,7 @@ export function showroom({ onKey, onDial, onChapter, onMotion, selected = 0, swi
   const url = new URL(location.href)
   if (url.searchParams.get('motion') === 'smooth') choice = 'smooth'
   function syncMotion() {
-    animated = smoothEnabled(choice, reduce.matches)
+    animated = smoothEnabled(choice)
     document.documentElement.dataset.motion = animated ? 'smooth' : 'reduced'
     motion.setAttribute('aria-checked', String(animated))
     motion.title = animated ? 'Switch to reduced motion' : 'Enable smooth motion'
@@ -611,7 +610,6 @@ export function showroom({ onKey, onDial, onChapter, onMotion, selected = 0, swi
       need()
     }
   })
-  reduce.addEventListener('change', syncMotion)
   motionPreference.subscribe((value) => {
     choice = value
     syncMotion()

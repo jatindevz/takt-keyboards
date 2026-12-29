@@ -26,10 +26,9 @@ export function spring(rate, value = 0) {
   }
 }
 
-// An explicit choice belongs only to this storefront. First-time visitors
-// inherit their system preference, including whenever the system changes.
-export function smoothEnabled(choice, systemReduces) {
-  return choice === 'smooth' || (choice !== 'reduced' && !systemReduces)
+// Smooth motion is on by default. A visitor can pause it on this site.
+export function smoothEnabled(choice) {
+  return choice !== 'reduced'
 }
 
 // A visible embedded browser can throttle animation callbacks even when

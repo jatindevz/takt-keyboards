@@ -87,12 +87,11 @@ test('An interrupted scroll reverses in place and a long stall cannot skip the a
   assert.ok(next > 0.99 && next < 2)
   assert.ok(f.step(2, 17052) < 2)
 })
-test('A local choice overrides the default from the OS in both directions', () => {
-  for (const system of [true, false]) {
-    assert.equal(smoothEnabled(null, system), !system)
-    assert.equal(smoothEnabled('smooth', system), true)
-    assert.equal(smoothEnabled('reduced', system), false)
-  }
+test('Motion starts on and respects an explicit pause', () => {
+  assert.equal(smoothEnabled(null), true)
+  assert.equal(smoothEnabled(undefined), true)
+  assert.equal(smoothEnabled('smooth'), true)
+  assert.equal(smoothEnabled('reduced'), false)
 })
 test('Inside follows all four parts in both directions and rests on one until the next scroll', () => {
   const f = scrollTrack()

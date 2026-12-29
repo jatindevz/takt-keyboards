@@ -8,6 +8,8 @@ Explore the K65 by scrolling through its assembly or compare six keyboards from 
 
 **Concept store.** Hardware, prices and availability are illustrative. Typing sounds are synthesized. The browser saves the bag locally. Demo checkout takes no money and sends no orders.
 
+Smooth motion starts on. Use the motion switch on the 3D home page to change the setting for the keyboard stories and product viewers in this browser.
+
 ## Run locally
 
 Use Node.js 24, npm and Python 3. The browser libraries and fonts are included.
