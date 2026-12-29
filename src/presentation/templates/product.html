@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ebeae6">
+<title>TAKT {{name}} — Wireless mechanical keyboard</title>
+<meta name="description" content="Explore the TAKT {{name}} in 3D. Turn the keyboard, lift the keycaps, try three switch sounds and pick a finish.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="./lib/inter.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{poster}}">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 42 31"><path fill="currentColor" stroke="none" d="M8 1h9L9 30H0zm12 0h9l-8 29h-9zm12 0h9l-8 29h-9z"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7.7h15L21 21H3L4.5 7.7Z"/><path d="M8.4 9V6a3.6 3.6 0 0 1 7.2 0v3"/></symbol>
+ <symbol id="add" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+ <symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a5.6 5.6 0 0 1 0 8M19 5a9.7 9.7 0 0 1 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-.5 7M4 3v6h6"/></symbol>
+ <symbol id="orbit" viewBox="0 0 36 24"><ellipse cx="18" cy="12" rx="16" ry="6.7" transform="rotate(-14 18 12)"/><circle cx="18" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="31.7" cy="6" r="2.25" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 28"><rect x="4.5" y="2" width="15" height="24" rx="7.5"/><path d="M12 7v5"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+<a href="#specs" class="skip">Skip to specifications</a>
+<header id="header">
+ <a class="brand" href="/" aria-label="TAKT home"><svg><use href="#mark"/></svg>TAKT</a>
+ <nav id="links" aria-label="Product sections">
+  <a href="/keyboards/" class="shop-link" aria-label="Keyboards">Keyboards</a>
+  <a href="#overview" aria-current="true">Overview</a>
+  <a href="#inside">Inside {{name}}</a>
+  <a href="#sound">Sound test</a>
+  <a href="#specs">Specs</a>
+ </nav>
+ <div class="actions">
+  <button id="open-bag" aria-haspopup="dialog"><svg><use href="#bag"/></svg><span>Bag (<span id="count">0</span>)</span></button>
+  <button id="menu-toggle" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+ <div id="story" style="height:{{height}}svh">
+  <div class="anchors" aria-hidden="true"><i id="overview"></i><i id="inside" style="height:{{inside}}svh"></i><i id="sound"></i></div>
+  <div id="stage">
+   <div class="studio"></div>
+   <canvas id="shade" class="shadow" aria-hidden="true"></canvas>
+   <img src="{{poster}}" alt="" id="poster" fetchpriority="high" width="1640" height="1160">
+   <canvas id="render" aria-hidden="true"></canvas>
+   <div id="viewer" tabindex="0" role="group" aria-label="Interactive {{name}} keyboard. Drag to rotate, click a key or type. Use arrow keys here to rotate and Home to reset."></div>
+   <section aria-label="Overview" class="copy first">
+    <div class="eyebrow"><i aria-hidden="true"></i> Wireless mechanical keyboard</div>
+    <h1>{{name}}<span aria-hidden="true">™</span></h1>
+    <p>{{intro}}</p>
+    <div class="palettes"><div class="swatches" role="group" aria-label="Keyboard finish"></div><span class="finish" aria-live="polite">{{finish}}</span></div>
+    <div class="configuration"><select id="stem" aria-label="Switch type"><option value="linear">Linear</option><option value="tactile">Tactile</option><option value="clicky">Clicky</option></select><button id="share" aria-label="Copy configuration link" title="Copy configuration link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.08-7.08l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.08 7.08l1.71-1.71"/></svg>Share</button></div>
+    <div class="purchase"><button class="buy" data-buy>Add to bag <svg><use href="#add"/></svg></button><strong>{{price}}</strong></div>
+   </section>
+   <section aria-label="Inside {{name}}" class="copy inside" inert>
+    <div class="eyebrow"><i aria-hidden="true"></i> Construction</div>
+    <h2>Inside {{name}}</h2>
+    <ol id="parts" aria-label="Keyboard layers">
+     {{layers}}
+    </ol>
+   </section>
+   <section aria-label="Sound test" class="sound" inert>
+    <div class="soundHead"><div class="eyebrow"><i aria-hidden="true"></i> Switch sound test</div><h2>Try the keys.</h2></div>
+    <div class="soundFoot">
+     <div class="switches" role="group" aria-label="Switch type"></div>
+     <p class="switch-info" aria-live="polite"></p>
+     <p class="small">Choose a switch, then type or tap a key. Simulated audio.</p>
+    </div>
+   </section>
+   <div class="view-tools">
+    <button id="scroll"><svg><use href="#mouse"/></svg><span>Scroll to explore</span></button>
+    <div class="hint"><svg><use href="#orbit"/></svg><span>Drag to rotate</span></div>
+    <div class="tools">
+     <button id="motion" role="switch" aria-label="Smooth motion" aria-checked="false" title="Enable smooth motion"><span class="track" aria-hidden="true"></span><span><span class="motion-detail">Smooth </span>Motion</span></button>
+     <button id="reset-view" class="circle" aria-label="Reset view" title="Reset view" hidden><svg><use href="#reset"/></svg></button>
+     <button id="audio" class="circle" aria-label="Enable key sounds" title="Enable key sounds" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+     <button id="expand-view" class="circle" aria-label="Expand 3D view" title="Expand 3D view" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+    </div>
+   </div>
+   <div id="focus-controls" hidden>
+    <div class="swatches" role="group" aria-label="View finish"></div>
+    <button id="explode"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg><span>Separate layers</span></button>
+   </div>
+   <span class="notice" role="status"></span>
+  </div>
+ </div>
+ <section id="specs" aria-labelledby="spec-title">
+  <div class="spec-content">
+   <div class="eyebrow"><i></i> Technical details</div>
+   <h2 id="spec-title" tabindex="-1">Specs</h2>
+   <div class="summary"><span class="finish">{{finish}}</span> · <span class="switch-name">Linear</span></div>
+   <div class="purchase"><button class="buy" data-buy>Add to bag <svg><use href="#add"/></svg></button><strong>{{price}}</strong></div>
+  </div>
+  <dl id="details"></dl>
+ </section>
+</main>
+<footer>
+ <a class="brand" href="/" aria-label="TAKT home"><svg><use href="#mark"/></svg>TAKT</a>
+ <span>Concept store · Sample specs and pricing · No real purchases</span>
+ <a href="#overview">Back to top</a>
+</footer>
+<dialog id="drawer" aria-labelledby="bag-title">
+ <div class="drawer-body">
+  <div class="drawer-top"><h2 id="bag-title">Your bag</h2><button class="circle" id="close-bag" aria-label="Close bag"><svg><use href="#x"/></svg></button></div>
+  <div id="items"></div>
+  <div id="totals"></div>
+ </div>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

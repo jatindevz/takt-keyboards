@@ -1,0 +1,63 @@
+<div class="trail between">
+ <div><a href="/">Home</a><span>/</span><a href="/keyboards/">Keyboards</a><span>/</span>{{name}}</div>
+ <button id="copy-link"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.4 6.8-4M8.6 13.6l6.8 4"/></svg><span aria-live="polite">Share</span></button>
+</div>
+<div class="product-grid" data-board="{{id}}">
+ <section class="gallery" aria-label="Product images">
+  <div class="stage">
+   <button id="zoom" aria-label="Enlarge product image"><img id="main-photo" src="{{poster}}" alt="TAKT {{name}} in {{finish}}" fetchpriority="high"><span class="circle"><svg><use href="#expand"/></svg></span></button>
+   <button id="preview"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>View in 3D</button>
+   <span class="counter" aria-live="polite">01 / 04</span>
+  </div>
+  <div class="thumbnails" role="group" aria-label="Choose product image">{{thumbnails}}</div>
+ </section>
+ <section class="info" aria-labelledby="title">
+  <div class="eyebrow"><i></i> {{size}} layout · {{count}} keys</div>
+  <h1 id="title">TAKT {{name}}</h1>
+  <p class="subtitle">{{title}} wireless mechanical keyboard</p>
+  <div class="pricing"><strong>{{price}}</strong><span id="stock" role="status">In stock</span></div>
+  <div class="options">
+   <div class="finish-row between"><div>Finish <span id="finish-name">{{finish}}</span></div>
+    <div class="swatches" role="group" aria-label="Finish">{{colors}}</div>
+   </div>
+   <div class="feel between"><span>Switch type</span><button id="listen"><svg><use href="#volume"/></svg><span>Hear sample</span></button></div>
+   <div class="stems" role="group" aria-label="Switch type">{{stems}}</div>
+   <p class="description" id="key-feel"></p>
+  </div>
+  <div class="order-controls">
+   <div class="qty" role="group" aria-label="Quantity">
+    <button id="minus" aria-label="Decrease quantity" disabled><svg><use href="#less"/></svg></button><output id="amount">1</output>
+    <button id="plus" aria-label="Increase quantity"><svg><use href="#add"/></svg></button>
+   </div>
+   <button class="buy" id="add-product"><svg><use href="#bag"/></svg>Add to bag</button>
+   <button class="buy" id="buy-now">Buy now</button>
+  </div>
+  <p class="sample">Demo store · Sample prices and availability</p>
+  <div class="more">
+   <details open><summary>About this keyboard</summary><p>{{intro}}</p><ul>
+    <li>CNC aluminum case with a gasket-mounted plate</li>
+    <li>USB-C, Bluetooth and 2.4 GHz wireless</li>
+    <li>Hot-swappable keys and sculpted PBT keycaps</li>
+   </ul></details>
+   <details id="technical"><summary>Specifications</summary><dl>{{specs}}</dl></details>
+   <details><summary>What’s in the box</summary><p>{{box}}</p></details>
+  </div>
+ </section>
+</div>
+<section class="related" aria-label="Other models"><div class="between"><h2>More keyboards</h2><a href="/keyboards/">View all ↗</a></div><div class="cards">{{related}}</div></section>
+<dialog id="lightbox" class="overlay" aria-label="Enlarged product images">
+ <button class="circle close" aria-label="Close gallery"><svg><use href="#x"/></svg></button>
+ <img alt="">
+ <div class="pager"><button class="circle" id="prev" aria-label="Previous image">←</button><span></span><button class="circle" id="next" aria-label="Next image">→</button></div>
+</dialog>
+<dialog id="three" class="overlay" aria-label="TAKT {{name}} in 3D">
+ <button class="circle close" aria-label="Close 3D view"><svg><use href="#x"/></svg></button>
+ <strong>TAKT {{name}}</strong>
+ <div id="mount" role="group" tabindex="0" aria-label="Drag or use the arrow keys to rotate the keyboard"></div>
+ <p role="status">Loading 3D view…</p>
+ <div class="pager"><button id="reset-angle" class="circle" aria-label="Reset angle"><svg><use href="#reset"/></svg></button><button id="split" aria-pressed="false">Separate layers</button></div>
+</dialog>
+<dialog id="instant" aria-labelledby="review-title">
+ <div class="between"><h2 id="review-title">Order review</h2><button class="circle close" aria-label="Close order review"><svg><use href="#x"/></svg></button></div>
+ <div class="order-body"></div>
+</dialog>

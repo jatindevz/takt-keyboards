@@ -1,0 +1,19 @@
+# Local builds and dependencies
+/dist/
+/node_modules/
+/coverage/
+*.log
+.DS_Store
+
+# Local deployment configuration and credentials
+.openai/*
+!.openai/hosting.example.json
+.sites-runtime/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tar.gz
+*.zip
